@@ -1,0 +1,18 @@
+# Register the /export-session host command. The plugin reads the current
+# session's persisted event log through the session-persistence service,
+# splits it at compaction replacement boundaries, projects supplier-format
+# trajectories, and writes JSONL plus a statistics summary.
+- insert:
+    - id: export-session-plugin
+      name: '@huanlin/dsh-plugin-export-session'
+      config:
+        includeInjected: false
+        outputDir: ''
+        allowedModels:
+          - gpt-5.5
+          - gpt-5.6sol
+          - claude-sonnet-5
+          - claude-opus-4.6
+          - deepseek-v4-pro
+          - glm5.3
+          - k3
